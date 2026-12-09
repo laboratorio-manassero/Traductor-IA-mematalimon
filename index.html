@@ -3,24 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090b10" />
+  <meta name="theme-color" content="#9B6BBE" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>TWS Live Translate</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Traductor · Me Mata Limón!</title>
   <link id="pwa-manifest" rel="manifest" href="data:application/manifest+json;charset=utf-8," />
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #121620;
-      --surface-2: #191f2e;
-      --border: #262f45;
-      --text: #f3f6fc;
-      --muted: #8e9bb5;
-      --accent: #3b82f6;
-      --accent-2: #10b981;
-      --danger: #ef4444;
+      /* Paleta Me Mata Limón — lavanda / violeta suave */
+      --bg: #F3EDF8;
+      --surface: #FFFFFF;
+      --surface-2: #F0E6F7;
+      --border: #D8C4EC;
+      --text: #2D1B3D;
+      --muted: #7A6A8C;
+      --accent: #9B6BBE;
+      --accent-hover: #8A5AAD;
+      --accent-2: #C45B9B;
+      --accent-2-hover: #B04A8A;
+      --danger: #E05A6D;
+      --ok: #5BAF8A;
       --radius: 18px;
+      --shadow: 0 4px 20px rgba(155, 107, 190, 0.12);
     }
 
     * {
@@ -52,10 +57,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 12px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
 
     .brand {
@@ -64,17 +70,25 @@
       gap: 2px;
     }
 
-    .brand strong { font-size: 0.98rem; }
-    .brand span { font-size: 0.76rem; color: var(--muted); }
+    .brand strong {
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
 
     .quota-pill {
-      background: var(--surface-2);
+      background: linear-gradient(135deg, #F0E6F7, #E8D5F5);
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.76rem;
-      color: var(--accent-2);
-      font-weight: 600;
+      color: var(--accent);
+      font-weight: 700;
       white-space: nowrap;
     }
 
@@ -82,23 +96,35 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: var(--shadow);
     }
 
-    h1 { margin: 0; font-size: 1.15rem; }
-    p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+    h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
 
     .how-to {
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      background: rgba(155, 107, 190, 0.08);
+      border: 1px solid rgba(155, 107, 190, 0.22);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       font-size: 0.82rem;
-      color: #dbeafe;
-      line-height: 1.4;
+      color: #5A3D7A;
+      line-height: 1.45;
     }
 
     input[type="text"], select {
@@ -107,9 +133,10 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 12px 14px;
       font-size: 0.96rem;
       outline: none;
+      transition: border-color 0.15s ease;
     }
 
     input[type="text"] {
@@ -118,22 +145,35 @@
       font-weight: 700;
     }
 
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(155, 107, 190, 0.15);
+    }
 
     button {
       border: none;
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 16px;
       font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
       background: var(--accent);
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
     }
 
-    button:active:not(:disabled) { transform: scale(0.98); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     .btn-secondary {
       background: var(--surface-2);
@@ -141,15 +181,23 @@
       color: var(--text);
     }
 
+    .btn-secondary:hover:not(:disabled) {
+      background: #E8D5F5;
+    }
+
     .btn-success {
       background: var(--accent-2);
-      color: #04130d;
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--accent-2-hover);
     }
 
     .btn-ptt {
-      min-height: 88px;
+      min-height: 92px;
       font-size: 1.05rem;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #9B6BBE, #7B4FA0);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -157,13 +205,14 @@
       gap: 4px;
       user-select: none;
       touch-action: none;
+      box-shadow: 0 6px 18px rgba(155, 107, 190, 0.35);
     }
 
     .btn-ptt.recording,
     button.listening-turn {
-      background: linear-gradient(135deg, #dc2626, #991b1b);
+      background: linear-gradient(135deg, #E05A6D, #C43A4F);
       color: #fff;
-      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25);
+      box-shadow: 0 0 0 4px rgba(224, 90, 109, 0.25);
     }
 
     .hw-banner {
@@ -171,21 +220,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 14px;
       font-size: 0.82rem;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface);
+      box-shadow: var(--shadow);
     }
 
     .hw-banner.ok {
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
+      border-color: rgba(91, 175, 138, 0.45);
+      background: #F0FAF5;
+      color: #2D6A4F;
     }
 
     .hw-banner.blocked {
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #fecaca;
+      border-color: rgba(224, 90, 109, 0.4);
+      background: #FFF5F6;
+      color: #9B2C3A;
     }
 
     .lang-grid {
@@ -199,7 +251,10 @@
       display: block;
       font-size: 0.72rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .swap-btn {
@@ -207,8 +262,9 @@
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--text);
-      margin-top: 16px;
+      color: var(--accent);
+      margin-top: 18px;
+      font-size: 1.1rem;
     }
 
     .mode-tabs {
@@ -227,7 +283,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       min-height: 68px;
       display: flex;
       flex-direction: column;
@@ -239,29 +295,36 @@
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--muted);
+      font-weight: 600;
     }
 
     .bubble-text {
       font-size: 1.02rem;
       line-height: 1.4;
       word-break: break-word;
+      color: var(--text);
     }
 
     .interlocutor-box {
-      background: #141b2d;
-      border: 1px solid #334155;
+      background: linear-gradient(160deg, #9B6BBE, #7B4FA0);
+      border: none;
       border-radius: 16px;
-      padding: 16px;
-      min-height: 116px;
+      padding: 18px;
+      min-height: 120px;
       transform: rotate(180deg);
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 6px;
+      box-shadow: 0 8px 24px rgba(155, 107, 190, 0.3);
+    }
+
+    .interlocutor-box .bubble-label {
+      color: rgba(255, 255, 255, 0.75);
     }
 
     .interlocutor-box .bubble-text {
-      font-size: 1.24rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: #ffffff;
     }
@@ -277,7 +340,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 12px;
+      padding: 10px 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -296,17 +359,50 @@
       font-size: 0.82rem;
       color: var(--muted);
       min-height: 18px;
+      text-align: center;
     }
 
-    .error-text { color: #fca5a5; font-size: 0.84rem; }
-    .hidden { display: none !important; }
+    .error-text {
+      color: var(--danger);
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-heart {
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 8px 0 4px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
       <div class="brand">
-        <strong>TWS Live Translate</strong>
+        <div class="logo-row">
+          <span class="logo-heart">💜</span>
+          <strong>Traductor Live</strong>
+        </div>
         <span id="activeCodeLabel">Sin activar</span>
       </div>
       <div class="quota-pill" id="quotaBadge">100 restantes hoy</div>
@@ -321,7 +417,7 @@
 
     <!-- Activación -->
     <section id="activationView" class="card">
-      <h1>Activa tus auriculares</h1>
+      <h1>Activá tus auriculares</h1>
       <p>Ingresá el código de tu caja (ej. <strong>M10-XXXXXX</strong>). Quedará vinculado a este teléfono.</p>
       <input id="codeInput" type="text" placeholder="M10-XXXXXX" maxlength="20" autocomplete="off" />
       <button id="btnActivate">Activar licencia</button>
@@ -356,18 +452,18 @@
 
       <div class="mode-tabs">
         <button id="tabPtt" class="btn-secondary active">Modo Auricular</button>
-        <button id="tabConversation" class="btn-secondary">Cara a Cara (1 auricular)</button>
+        <button id="tabConversation" class="btn-secondary">Cara a Cara</button>
       </div>
 
       <!-- Modo 1: Auricular (Push-to-Talk) -->
-      <div id="pttPanel" style="display:flex; flex-direction:column; gap:10px;">
+      <div id="pttPanel" style="display:flex; flex-direction:column; gap:12px;">
         <div class="how-to">
           Mantené apretado para hablar y soltá para escuchar la traducción en tus auriculares.
         </div>
 
         <button id="btnPtt" class="btn-ptt" disabled>
           <span>Mantené presionado para hablar</span>
-          <small style="font-weight:400; opacity:0.85;">Soltá para traducir y escuchar</small>
+          <small style="font-weight:400; opacity:0.9;">Soltá para traducir y escuchar</small>
         </button>
 
         <div class="bubble">
@@ -381,20 +477,21 @@
         </div>
       </div>
 
-      <!-- Modo 2: Cara a Cara (vos con auricular, la otra persona sin auricular) -->
-      <div id="conversationPanel" style="display:flex; flex-direction:column; gap:10px;" class="hidden">
+      <!-- Modo 2: Cara a Cara -->
+      <div id="conversationPanel" style="display:flex; flex-direction:column; gap:12px;" class="hidden">
         <div class="how-to">
-          <strong>Si hablás vos:</strong> la otra persona lee arriba en pantalla. <strong>Si habla la otra persona:</strong> vos escuchás la traducción en tus auriculares.
+          <strong>Si hablás vos:</strong> la otra persona lee arriba en pantalla.<br>
+          <strong>Si habla la otra persona:</strong> vos escuchás la traducción en tus auriculares.
         </div>
 
         <div class="interlocutor-box">
-          <span class="bubble-label" style="color:#93c5fd;">Pantalla para la otra persona (sin auricular)</span>
+          <span class="bubble-label">Pantalla para la otra persona</span>
           <div id="interlocutorText" class="bubble-text">Apoyá la pantalla entre ambos y elegí quién habla</div>
         </div>
 
         <div class="turn-btns">
-          <button id="btnTurnMe" class="btn-success" disabled>Hablo yo (lee arriba)</button>
-          <button id="btnTurnOther" class="btn-secondary" disabled>Habla el otro (oigo yo)</button>
+          <button id="btnTurnMe" class="btn-success" disabled>Hablo yo</button>
+          <button id="btnTurnOther" class="btn-secondary" disabled>Habla el otro</button>
         </div>
 
         <label class="toggle-row">
@@ -403,16 +500,21 @@
         </label>
 
         <div class="bubble">
-          <span class="bubble-label">Tu lado (lo que dijiste o escuchaste en tu auricular)</span>
+          <span class="bubble-label">Tu lado</span>
           <div id="mySideText" class="bubble-text">—</div>
         </div>
       </div>
 
       <div id="statusMessage" class="status-msg"></div>
     </main>
+
+    <footer>
+      Powered by <a href="https://mematalimon.com.ar" target="_blank" rel="noopener">Me Mata Limón!</a>
+    </footer>
   </div>
 
   <script>
+    // ⚠️ Cambiá esta URL por la de tu Worker cuando lo deploies
     const WORKER_URL = "https://worker1.claudioluismanassero.workers.dev";
 
     const SPEECH_LOCALE = {
@@ -426,11 +528,11 @@
       deviceUuid: "",
       code: "",
       hwReady: false,
-      mode: "ptt", // "ptt" | "conversation"
+      mode: "ptt",
       isListening: false,
       lastTranscript: "",
       activeTurnBtn: null,
-      activePair: { src: "es", tgt: "en", role: "ptt" } // role: "ptt" | "me" | "other"
+      activePair: { src: "es", tgt: "en", role: "ptt" }
     };
 
     const el = {
@@ -473,12 +575,13 @@
 
     function initPwa() {
       const manifestData = {
-        name: "TWS Live Translate",
-        short_name: "TWS Translate",
+        name: "Traductor · Me Mata Limón!",
+        short_name: "Traductor MML",
         start_url: ".",
         display: "standalone",
-        background_color: "#090b10",
-        theme_color: "#090b10"
+        background_color: "#F3EDF8",
+        theme_color: "#9B6BBE",
+        icons: []
       };
       const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
       document.getElementById("pwa-manifest").href = URL.createObjectURL(manifestBlob);
@@ -516,12 +619,12 @@
         const extraInputs = devices.filter(d => d.kind === "audioinput" && d.deviceId && d.deviceId !== "default" && d.deviceId !== "communications");
 
         if (hasBtLabel || extraOutputs.length > 0 || extraInputs.length > 0) {
-          setHardwareStatus(true, "Audio externo / auriculares listo.");
+          setHardwareStatus(true, "Auriculares / audio externo listo ✓");
         } else {
           setHardwareStatus(false, "Conectá tus auriculares Bluetooth y tocá Comprobar.");
         }
       } catch (_) {
-        setHardwareStatus(false, "Permitir micrófono o conectar auriculares para continuar.");
+        setHardwareStatus(false, "Permití el micrófono o conectá auriculares para continuar.");
       }
     }
 
@@ -623,7 +726,6 @@
           el.statusMessage.textContent = "Reproduciendo en auriculares...";
           speakText(translated, tgt);
         } else if (role === "me") {
-          // Hablás vos (con auricular): la otra persona lee arriba en pantalla
           el.interlocutorText.textContent = translated;
           el.mySideText.textContent = `"${text}" → "${translated}"`;
           if (el.chkSpeakForOther.checked) {
@@ -633,7 +735,6 @@
             el.statusMessage.textContent = "Listo para que lea en pantalla.";
           }
         } else if (role === "other") {
-          // Habla la otra persona (sin auricular): vos escuchás la traducción en tus auriculares
           el.mySideText.textContent = `Traducción para vos: ${translated}`;
           el.interlocutorText.textContent = `Escuchado: "${text}"`;
           el.statusMessage.textContent = "Escuchando traducción en tus auriculares...";
@@ -650,11 +751,29 @@
         return;
       }
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = SPEECH_LOCALE[langCode] || "en-US";
-      utter.onend = () => { el.statusMessage.textContent = "Listo."; };
-      utter.onerror = () => { el.statusMessage.textContent = "Listo."; };
-      window.speechSynthesis.speak(utter);
+
+      // Dividir textos largos para evitar el corte de Chrome (~15s)
+      const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
+      let idx = 0;
+
+      function speakNext() {
+        if (idx >= chunks.length) {
+          el.statusMessage.textContent = "Listo.";
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(chunks[idx].trim());
+        utter.lang = SPEECH_LOCALE[langCode] || "en-US";
+        utter.onend = () => {
+          idx++;
+          speakNext();
+        };
+        utter.onerror = () => {
+          el.statusMessage.textContent = "Listo.";
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNext();
     }
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -684,6 +803,7 @@
       recognition.lang = SPEECH_LOCALE[pair.src] || "es-ES";
       recognition.interimResults = true;
       recognition.maxAlternatives = 1;
+      recognition.continuous = false;
 
       recognition.onresult = (event) => {
         let combined = "";
@@ -720,7 +840,7 @@
       }
 
       el.statusMessage.textContent = pair.role === "other"
-        ? "Escuchando a la otra persona (termina solo al hacer pausa)..."
+        ? "Escuchando a la otra persona..."
         : "Escuchando tu voz...";
 
       try {
@@ -773,13 +893,12 @@
     window.addEventListener("pointerup", stopListening);
     window.addEventListener("pointercancel", stopListening);
 
-    // Modo Cara a Cara: Vos hablás -> lee arriba en pantalla
+    // Modo Cara a Cara
     el.btnTurnMe.addEventListener("click", () => {
       if (state.isListening) { stopListening(); return; }
       startListening({ src: el.sourceLang.value, tgt: el.targetLang.value, role: "me" }, el.mySideText, el.btnTurnMe);
     });
 
-    // Modo Cara a Cara: Habla la otra persona -> escuchás en tus auriculares
     el.btnTurnOther.addEventListener("click", () => {
       if (state.isListening) { stopListening(); return; }
       startListening({ src: el.targetLang.value, tgt: el.sourceLang.value, role: "other" }, el.interlocutorText, el.btnTurnOther);
