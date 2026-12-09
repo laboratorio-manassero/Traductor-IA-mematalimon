@@ -67,13 +67,24 @@
     .brand {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
+      min-width: 0;
     }
 
-    .brand strong {
-      font-size: 1rem;
-      color: var(--accent);
-      letter-spacing: -0.02em;
+    .brand a.logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      line-height: 0;
+    }
+
+    .brand a.logo-link img {
+      height: 36px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
     }
 
     .brand span {
@@ -371,16 +382,6 @@
       display: none !important;
     }
 
-    .logo-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .logo-heart {
-      font-size: 1.1rem;
-    }
-
     footer {
       text-align: center;
       font-size: 0.72rem;
@@ -399,10 +400,9 @@
   <div class="app">
     <header>
       <div class="brand">
-        <div class="logo-row">
-          <span class="logo-heart">💜</span>
-          <strong>Traductor Live</strong>
-        </div>
+        <a class="logo-link" href="https://mematalimon.com.ar/index.html" target="_blank" rel="noopener" title="Me Mata Limón!">
+          <img src="https://mematalimon.com.ar/IMG/logo_principal.jpg" alt="Me Mata Limón!" width="180" height="36" />
+        </a>
         <span id="activeCodeLabel">Sin activar</span>
       </div>
       <div class="quota-pill" id="quotaBadge">100 restantes hoy</div>
@@ -418,8 +418,8 @@
     <!-- Activación -->
     <section id="activationView" class="card">
       <h1>Activá tus auriculares</h1>
-      <p>Ingresá el código de tu caja (ej. <strong>M10-XXXXXX</strong>). Quedará vinculado a este teléfono.</p>
-      <input id="codeInput" type="text" placeholder="M10-XXXXXX" maxlength="20" autocomplete="off" />
+      <p>Ingresá el código de tu caja (ej. <strong>M10-XXXXXX</strong> o <strong>A6S-XXXXXX</strong>). Quedará vinculado a este teléfono.</p>
+      <input id="codeInput" type="text" placeholder="CÓDIGO-XXXXXX" maxlength="24" autocomplete="off" />
       <button id="btnActivate">Activar licencia</button>
       <div id="activationError" class="error-text"></div>
     </section>
@@ -714,7 +714,10 @@
 
         const data = await res.json();
         if (!res.ok) {
-          el.statusMessage.innerHTML = `<span class="error-text">${data.error || "Error al traducir."}</span>`;
+          const msg = data.error || "Error al traducir.";
+          const detail = data.detail ? ` — ${data.detail}` : "";
+          el.statusMessage.innerHTML = `<span class="error-text">${msg}${detail}</span>`;
+          console.error("Translate error:", data);
           return;
         }
 
@@ -740,8 +743,9 @@
           el.statusMessage.textContent = "Escuchando traducción en tus auriculares...";
           speakText(translated, tgt);
         }
-      } catch (_) {
-        el.statusMessage.innerHTML = `<span class="error-text">Error de red al traducir.</span>`;
+      } catch (err) {
+        console.error("Network/translate exception:", err);
+        el.statusMessage.innerHTML = `<span class="error-text">Error de red al traducir. Revisá la consola (F12).</span>`;
       }
     }
 
